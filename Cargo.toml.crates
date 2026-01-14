@@ -1,0 +1,52 @@
+# Alternative Cargo.toml using published crates
+# Copy this to Cargo.toml if you want to use crates.io instead of local SDK
+
+[package]
+name = "crypto-lob-collector"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+
+# Hyperliquid SDK from crates.io
+hyperliquid_rust_sdk = "0.6"
+
+# Parquet and Arrow
+parquet = { version = "53", features = ["async", "zstd"] }
+arrow = { version = "53", features = ["prettyprint"] }
+arrow-schema = "53"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Utilities
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[[bin]]
+name = "collect_lob"
+path = "src/bin/collect_lob.rs"
+
+[[bin]]
+name = "collect_trades"
+path = "src/bin/collect_trades.rs"
+
+[[bin]]
+name = "collect_all"
+path = "src/bin/collect_all.rs"
